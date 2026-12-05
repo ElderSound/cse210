@@ -19,9 +19,22 @@ public class ChecklistGoal : Goal
         _bonus = bonus;
     }
 
-    // Record the goal event
-    public override void RecordEvent()
+    // Record progress and return the points earned
+    public override int RecordEvent()
     {
+        if (IsComplete())
+        {
+            return 0;
+        }
+
+        _amountCompleted++;
+
+        if (IsComplete())
+        {
+            return _points + _bonus;
+        }
+
+        return _points;
     }
 
     // Check if the goal is complete
@@ -30,15 +43,23 @@ public class ChecklistGoal : Goal
         return _amountCompleted >= _target;
     }
 
-    // Return the goal details
+    // Return the goal details with progress
     public override string GetDetailsString()
     {
-        return "";
+        string details = base.GetDetailsString();
+
+        return $"{details} -- Currently completed: {_amountCompleted}/{_target}";
     }
 
     // Return the goal information for saving
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"ChecklistGoal:{_shortName},{_description},{_points},{_target},{_bonus},{_amountCompleted}";
+    }
+
+    // Restore progress when loading saved goals
+    public void SetAmountCompleted(int amountCompleted)
+    {
+        _amountCompleted = amountCompleted;
     }
 }

@@ -10,9 +10,16 @@ public class SimpleGoal : Goal
         _isComplete = false;
     }
 
-    // Record when the goal is completed
-    public override void RecordEvent()
+    // Record the goal and return the points earned
+    public override int RecordEvent()
     {
+        if (!_isComplete)
+        {
+            _isComplete = true;
+            return _points;
+        }
+
+        return 0;
     }
 
     // Check if the goal is complete
@@ -24,6 +31,12 @@ public class SimpleGoal : Goal
     // Return the goal information for saving
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"SimpleGoal:{_shortName},{_description},{_points},{_isComplete}";
+    }
+
+    // Restore the completion status when loading a file
+    public void SetComplete(bool isComplete)
+    {
+        _isComplete = isComplete;
     }
 }

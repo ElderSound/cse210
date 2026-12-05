@@ -7,9 +7,10 @@ public class EternalGoal : Goal
     {
     }
 
-    // Record the goal event
-    public override void RecordEvent()
+    // Record the goal and return points every time
+    public override int RecordEvent()
     {
+        return _points;
     }
 
     // Eternal goals are never completed
@@ -21,6 +22,6 @@ public class EternalGoal : Goal
     // Return the goal information for saving
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"EternalGoal:{_shortName},{_description},{_points}";
     }
 }

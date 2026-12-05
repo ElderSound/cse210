@@ -13,16 +13,24 @@ public abstract class Goal
         _points = points;
     }
 
-    // Record the completion of a goal
-    public abstract void RecordEvent();
+    // I chose int instead of void because recording a goal
+    // needs to return the points earned, including bonuses.
+    public abstract int RecordEvent();
 
-    // Check if the goal is complete
+    // Check if the goal is completed
     public abstract bool IsComplete();
 
     // Return the goal details
     public virtual string GetDetailsString()
     {
-        return "";
+        string checkBox = "[ ]";
+
+        if (IsComplete())
+        {
+            checkBox = "[X]";
+        }
+
+        return $"{checkBox} {_shortName} ({_description})";
     }
 
     // Return the goal information for saving
